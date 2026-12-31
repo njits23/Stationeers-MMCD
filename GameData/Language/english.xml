@@ -13,5 +13,15 @@
 			<Value>Flip Cover Button 2x2</Value>
 			<Description>A large square button which sets {LOGICTYPE:Activate} to 1 when pressed. Has an adjustable {LOGICTYPE:Color} and a cover to protect against accidental pressing. Can be labeled, add a "*" at the end to hide the text.</Description>
 		</RecordThing>
+		<RecordThing>
+			<Key>ModularDeviceSegmentedGauge2x2</Key>
+			<Value>Segmented Gauge 2x2</Value>
+			<Description>Gauge that displays {LOGICTYPE:Setting} between {LOGICTYPE:Minimum} and {LOGICTYPE:Maximum}. Its color band can be split into segments with their own colors through its internal memory; the first segment has the {LOGICTYPE:Color}. Text is changeable via ItemLabeller, add a "*" at the end to hide the text.</Description>
+		</RecordThing>
+		<RecordThing>
+			<Key>ModularDeviceSegmentedGauge3x3</Key>
+			<Value>Segmented Gauge 3x3</Value>
+			<Description>Gauge that displays {LOGICTYPE:Setting} between {LOGICTYPE:Minimum} and {LOGICTYPE:Maximum}. Its color band can be split into segments with their own colors through its internal memory; the first segment has the {LOGICTYPE:Color}. Text is changeable via ItemLabeller, add a "*" at the end to hide the text.</Description>
+		</RecordThing>
 	</Things>
 </Language>

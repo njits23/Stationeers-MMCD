@@ -3,15 +3,19 @@
 	<Name>More Modular Console Devices</Name>
 	<Author>njits23</Author>
 	<ModID>MoreModularConsoleDevices</ModID>
-	<Version>1.2.0</Version>
+	<Version>1.3.0</Version>
 	<Description>[h1]More Modular Console Devices[/h1]
 Extra devices for the consoles of [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3755414853]ModularConsolesReloaded[/url].
 
 [h2]Devices[/h2]
-Both are built from the [b]Modular Console Inputs Kit[/b] and take up 2x2 cells.
+From the [b]Modular Console Inputs Kit[/b], both 2x2 cells:
 [list]
 [*][b]Utility Button (Color)[/b] - the big round Utility Button, but its colour can be set with logic and it lights up.
 [*][b]Flip Cover Button 2x2[/b] - a large version of the Flip Cover Button that shows its label. The glass cover protects it against accidental presses.
+[/list]
+From the [b]Modular Console Displays Kit[/b]:
+[list]
+[*][b]Segmented Gauge 2x2[/b] and [b]Segmented Gauge 3x3[/b] - the regular gauges, but the colour band can be split into up to 10 segments with their own colours.
 [/list]
 
 [h2]Logic[/h2]
@@ -21,7 +25,14 @@ Both are built from the [b]Modular Console Inputs Kit[/b] and take up 2x2 cells.
 [*][b]Activate[/b] and [b]Setting[/b]: 1 for 0.55 seconds when the button is pressed (like regular buttons)
 [*][b]Open[/b] and [b]Lock[/b] (Flip Cover Button 2x2 only): moves the cover, or blocks both the cover and the button for players
 [/list]
-Name a button with the Labeller to put text on it. End the name with * to hide the text.
+The gauges work like the regular ones ([b]Setting[/b], [b]Minimum[/b], [b]Maximum[/b], [b]Color[/b], [b]On[/b]). The splits are set by a chip through the internal memory of the gauge: addresses 0 to 8 hold one split each, written as start * 256 + colour.
+[code]put d0 0 5125 # yellow (5) from 20: 20 * 256 + 5
+put d0 1 10242 # green (2) from 40: 40 * 256 + 2
+put d0 0 pinf # removes the first split
+clr d0 # removes all splits[/code]
+Up to 9 splits, in whole numbers. The part before the first split has the gauge's [b]Color[/b]. The Stationpedia page of the gauge lists this too.
+
+Name a button or gauge with the Labeller to put text on it. End the name with * to hide the text.
 
 [h2]Required[/h2]
 [list]
@@ -34,21 +45,28 @@ Name a button with the Labeller to put text on it. End the name with * to hide t
 Works on a dedicated server. The server and every player need the same version of this mod.
 
 [h2]Credits[/h2]
-The buttons are based on those of ModularConsolesReloaded by WIKUS, tom_is_unlucky, aproposmath, JXSN and Sukasa. This mod contains none of their models. The mod copies and modifies the models from the ones in their mod when the game starts.
+The devices are based on those of ModularConsolesReloaded by WIKUS, tom_is_unlucky, aproposmath, JXSN and Sukasa. This mod contains none of their models. The mod copies and modifies the models from the ones in their mod when the game starts.
 
 [h2]Source code[/h2]
 [url=https://github.com/njits23/Stationeers-MMCD]GitHub[/url]</Description>
-	<ChangeLog>[h3]Version 1.2.0[/h3]
+	<ChangeLog>[h3]Version 1.3.0[/h3]
+[list]
+[*]Segmented Gauge 2x2
+[*]Segmented Gauge 3x3
+[/list]
+
+[h3]Version 1.2.0[/h3]
 [list]
 [*]First release on the Workshop
 [*]Utility Button (Color)
 [*]Flip Cover Button 2x2
 [/list]</ChangeLog>
 	<InGameDescription><![CDATA[<size=30><color=#ffa500>More Modular Console Devices</color></size>
-Extra devices for the consoles of ModularConsolesReloaded, built from the Modular Console Inputs Kit.
+Extra devices for the consoles of ModularConsolesReloaded, built from the Modular Console Inputs Kit and Displays Kit.
 
 <b>Utility Button (Color)</b> - the big round Utility Button, but its colour can be set with logic and it lights up.
 <b>Flip Cover Button 2x2</b> - a large version of the Flip Cover Button that shows its label.
+<b>Segmented Gauge 2x2 and 3x3</b> - gauges whose colour band can be split into segments with their own colours.
 
 Requires ModularConsolesReloaded and LibConstructReloaded. In multiplayer the server and every player need the same version of this mod.
 

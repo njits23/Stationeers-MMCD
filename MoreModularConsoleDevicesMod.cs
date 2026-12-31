@@ -15,7 +15,7 @@ namespace MoreModularConsoleDevices
     {
         public void OnLoaded(List<GameObject> prefabs)
         {
-            var mod = new Mod("MoreModularConsoleDevices", "1.2.0");
+            var mod = new Mod("MoreModularConsoleDevices", "1.3.0");
             mod.Networking.Required = true;
             new Harmony("MoreModularConsoleDevices").PatchAll(typeof(MoreModularConsoleDevicesMod).Assembly);
         }
@@ -31,7 +31,7 @@ namespace MoreModularConsoleDevices
         const string UtilityName = "ModularDeviceUtilityButton2x2";
         const string SquareName = "ModularDeviceSquareButton";
         const string FlipCoverName = "ModularDeviceFlipCoverButton";
-        const string KitName = "ItemKitModularConsoleInputs";
+        const string InputsKit = "ItemKitModularConsoleInputs", DisplaysKit = "ItemKitModularConsoleDisplays";
         static readonly InteractableType[] States = { InteractableType.Color, InteractableType.OnOff, InteractableType.Powered };
         static Transform _holder;
 
@@ -40,21 +40,23 @@ namespace MoreModularConsoleDevices
         [HarmonyAfter("ModularConsoleReloaded")]
         public static void Prefix()
         {
-            Add("ModularDeviceUtilityButtonColor2x2", UtilityName, UtilityButtonColor);
-            Add("ModularDeviceFlipCoverButton2x2", FlipCoverName, FlipCoverButton2x2);
+            Add("ModularDeviceUtilityButtonColor2x2", UtilityName, InputsKit, UtilityButtonColor);
+            Add("ModularDeviceFlipCoverButton2x2", FlipCoverName, InputsKit, FlipCoverButton2x2);
+            foreach (var size in new[] { "2x2", "3x3" })
+                Add("ModularDeviceSegmentedGauge" + size, "ModularDeviceGauge" + size, DisplaysKit, name => SegmentedGauge(name, "ModularDeviceGauge" + size));
         }
 
-        /// <summary>Makes one prefab and puts it in the Inputs Kit, right after the prefab it is made from.</summary>
-        static void Add(string name, string after, Func<string, Structure> make)
+        /// <summary>Makes one prefab and puts it in a kit, right after the prefab it is made from.</summary>
+        static void Add(string name, string after, string kitName, Func<string, Structure> make)
         {
             try
             {
                 if (WorldManager.Instance.SourcePrefabs.Any(p => p != null && p.PrefabName == name)) return;
                 var button = make(name);
-                var kit = Find<Assets.Scripts.Objects.MultiConstructor>(KitName).Constructables;
+                var kit = Find<Assets.Scripts.Objects.MultiConstructor>(kitName).Constructables;
                 WorldManager.Instance.SourcePrefabs.Add(button);
                 kit.Insert(kit.FindIndex(s => s != null && s.PrefabName == after) + 1, button);
-                Debug.Log($"[MoreModularConsoleDevices] added {name} to {KitName}");
+                Debug.Log($"[MoreModularConsoleDevices] added {name} to {kitName}");
             }
             catch (Exception e)
             {
@@ -178,6 +180,18 @@ namespace MoreModularConsoleDevices
             var renderer = label.gameObject.AddComponent<MeshRenderer>();
             renderer.sharedMaterial = material;
             return renderer;
+        }
+
+        // ---- Gauges with a colour band in segments ----
+
+        static Structure SegmentedGauge(string name, string source)
+        {
+            var gauge = Copy<StructureConsoleGauge, StructureConsoleSegmentedGauge>(Find<StructureConsoleGauge>(source), name);
+            var segments = Child(gauge.emissiveRenderer.transform, "Segments");
+            segments.gameObject.AddComponent<MeshFilter>();
+            gauge.segmentRenderer = segments.gameObject.AddComponent<MeshRenderer>();
+            gauge.segmentRenderer.sharedMaterials = new Material[0];
+            return gauge;
         }
 
         static Transform Child(Transform parent, string name)

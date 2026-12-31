@@ -6,6 +6,7 @@ A Stationeers mod that adds extra devices for the consoles of [ModularConsolesRe
 
 - **Utility Button (Color)**: the big round Utility Button, but its colour can be set with logic and it lights up.
 - **Flip Cover Button 2x2**: a large version of the Flip Cover Button that shows its label.
+- **Segmented Gauge 2x2** and **3x3**: gauges whose colour band can be split into segments with their own colours.
 
 To just play with the mod, subscribe to it on the [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3866496934). The logic values are described there too.
 
