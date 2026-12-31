@@ -1,0 +1,10 @@
+# build output
+bin/
+obj/
+dist/
+
+# local only: backups, test tools and captures
+before_*/
+tools/
+pictures/
+/*.png

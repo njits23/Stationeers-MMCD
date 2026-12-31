@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Language xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<Name>English</Name>
+	<Code>EN</Code>
+	<Things>
+		<RecordThing>
+			<Key>ModularDeviceUtilityButtonColor2x2</Key>
+			<Value>Utility Button (Color)</Value>
+			<Description>Big Button for important tasks, which sets {LOGICTYPE:Activate} to 1 when pressed. Has an adjustable {LOGICTYPE:Color} and lights up when turned {LOGICTYPE:On}. Can be labeled, add a "*" at the end to hide the text.</Description>
+		</RecordThing>
+		<RecordThing>
+			<Key>ModularDeviceFlipCoverButton2x2</Key>
+			<Value>Flip Cover Button 2x2</Value>
+			<Description>A large square button which sets {LOGICTYPE:Activate} to 1 when pressed. Has an adjustable {LOGICTYPE:Color} and a cover to protect against accidental pressing. Can be labeled, add a "*" at the end to hide the text.</Description>
+		</RecordThing>
+	</Things>
+</Language>

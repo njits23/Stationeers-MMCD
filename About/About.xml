@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetadata xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<Name>More Modular Console Devices</Name>
+	<Author>njits23</Author>
+	<ModID>MoreModularConsoleDevices</ModID>
+	<Version>1.2.0</Version>
+	<Description>[h1]More Modular Console Devices[/h1]
+Extra devices for the consoles of [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3755414853]ModularConsolesReloaded[/url].
+
+[h2]Devices[/h2]
+Both are built from the [b]Modular Console Inputs Kit[/b] and take up 2x2 cells.
+[list]
+[*][b]Utility Button (Color)[/b] - the big round Utility Button, but its colour can be set with logic and it lights up.
+[*][b]Flip Cover Button 2x2[/b] - a large version of the Flip Cover Button that shows its label. The glass cover protects it against accidental presses.
+[/list]
+
+[h2]Logic[/h2]
+[list]
+[*][b]Color[/b]: 0 to 11, the game's own colours
+[*][b]On[/b]: turns the light on or off
+[*][b]Activate[/b] and [b]Setting[/b]: 1 for 0.55 seconds when the button is pressed (like regular buttons)
+[*][b]Open[/b] and [b]Lock[/b] (Flip Cover Button 2x2 only): moves the cover, or blocks both the cover and the button for players
+[/list]
+Name a button with the Labeller to put text on it. End the name with * to hide the text.
+
+[h2]Required[/h2]
+[list]
+[*][url=https://github.com/StationeersLaunchPad/StationeersLaunchPad]StationeersLaunchPad[/url] (with BepInEx)
+[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3755414853]ModularConsolesReloaded[/url]
+[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3751750326]LibConstructReloaded[/url]
+[/list]
+
+[h2]Multiplayer[/h2]
+Works on a dedicated server. The server and every player need the same version of this mod.
+
+[h2]Credits[/h2]
+The buttons are based on those of ModularConsolesReloaded by WIKUS, tom_is_unlucky, aproposmath, JXSN and Sukasa. This mod contains none of their models. The mod copies and modifies the models from the ones in their mod when the game starts.</Description>
+	<ChangeLog>[h3]Version 1.2.0[/h3]
+[list]
+[*]First release on the Workshop
+[*]Utility Button (Color)
+[*]Flip Cover Button 2x2
+[/list]</ChangeLog>
+	<InGameDescription><![CDATA[<size=30><color=#ffa500>More Modular Console Devices</color></size>
+Extra devices for the consoles of ModularConsolesReloaded, built from the Modular Console Inputs Kit.
+
+<b>Utility Button (Color)</b> - the big round Utility Button, but its colour can be set with logic and it lights up.
+<b>Flip Cover Button 2x2</b> - a large version of the Flip Cover Button that shows its label.
+
+Requires ModularConsolesReloaded and LibConstructReloaded. In multiplayer the server and every player need the same version of this mod.]]></InGameDescription>
+	<WorkshopHandle>3866496934</WorkshopHandle>
+	<Tags>
+		<Tag>StationeersLaunchPad</Tag>
+	</Tags>
+	<DependsOn WorkshopHandle="3755414853" />
+	<OrderAfter WorkshopHandle="3755414853" />
+</ModMetadata>

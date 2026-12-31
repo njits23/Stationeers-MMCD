@@ -1,0 +1,37 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Add-on for ModularConsolesReloaded. "dotnet build -c Release" puts the complete mod folder in dist/. -->
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <AssemblyName>MoreModularConsoleDevices</AssemblyName>
+    <RootNamespace>MoreModularConsoleDevices</RootNamespace>
+    <LangVersion>9.0</LangVersion>
+    <Nullable>disable</Nullable>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <DebugType>none</DebugType>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+    <SteamApps>F:\SteamLibrary\steamapps</SteamApps>
+    <GameDir>$(SteamApps)\common\Stationeers</GameDir>
+    <Managed>$(GameDir)\rocketstation_Data\Managed</Managed>
+    <LaunchPad>$(GameDir)\BepInEx\plugins\StationeersLaunchPad</LaunchPad>
+    <Workshop>$(SteamApps)\workshop\content\544550</Workshop>
+    <DefaultItemExcludes>$(DefaultItemExcludes);dist/**;before_*/**</DefaultItemExcludes>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="0Harmony"><HintPath>$(GameDir)\BepInEx\core\0Harmony.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Assembly-CSharp"><HintPath>$(Managed)\Assembly-CSharp.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UniTask"><HintPath>$(Managed)\UniTask.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine"><HintPath>$(Managed)\UnityEngine.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.CoreModule"><HintPath>$(Managed)\UnityEngine.CoreModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.PhysicsModule"><HintPath>$(Managed)\UnityEngine.PhysicsModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.AnimationModule"><HintPath>$(Managed)\UnityEngine.AnimationModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="LaunchPadBooster"><HintPath>$(LaunchPad)\LaunchPadBooster.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="StationeersMods.Interface"><HintPath>$(LaunchPad)\StationeersMods.Interface.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="LibConstruct"><HintPath>$(Workshop)\3751750326\LibConstruct.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="ModularConsoleReloaded"><HintPath>$(Workshop)\3755414853\ModularConsoleReloaded.dll</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
+  <Target Name="MakeModFolder" AfterTargets="Build">
+    <ItemGroup><ModFiles Include="About\**;GameData\**" /></ItemGroup>
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="dist\MoreModularConsoleDevices" />
+    <Copy SourceFiles="@(ModFiles)" DestinationFiles="@(ModFiles->'dist\MoreModularConsoleDevices\%(Identity)')" />
+  </Target>
+</Project>
