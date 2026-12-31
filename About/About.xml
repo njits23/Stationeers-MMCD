@@ -34,7 +34,10 @@ Name a button with the Labeller to put text on it. End the name with * to hide t
 Works on a dedicated server. The server and every player need the same version of this mod.
 
 [h2]Credits[/h2]
-The buttons are based on those of ModularConsolesReloaded by WIKUS, tom_is_unlucky, aproposmath, JXSN and Sukasa. This mod contains none of their models. The mod copies and modifies the models from the ones in their mod when the game starts.</Description>
+The buttons are based on those of ModularConsolesReloaded by WIKUS, tom_is_unlucky, aproposmath, JXSN and Sukasa. This mod contains none of their models. The mod copies and modifies the models from the ones in their mod when the game starts.
+
+[h2]Source code[/h2]
+[url=https://github.com/njits23/Stationeers-MMCD]GitHub[/url]</Description>
 	<ChangeLog>[h3]Version 1.2.0[/h3]
 [list]
 [*]First release on the Workshop
@@ -47,7 +50,9 @@ Extra devices for the consoles of ModularConsolesReloaded, built from the Modula
 <b>Utility Button (Color)</b> - the big round Utility Button, but its colour can be set with logic and it lights up.
 <b>Flip Cover Button 2x2</b> - a large version of the Flip Cover Button that shows its label.
 
-Requires ModularConsolesReloaded and LibConstructReloaded. In multiplayer the server and every player need the same version of this mod.]]></InGameDescription>
+Requires ModularConsolesReloaded and LibConstructReloaded. In multiplayer the server and every player need the same version of this mod.
+
+Source code: <link="https://github.com/njits23/Stationeers-MMCD"><u>GitHub</u></link>]]></InGameDescription>
 	<WorkshopHandle>3866496934</WorkshopHandle>
 	<Tags>
 		<Tag>StationeersLaunchPad</Tag>
