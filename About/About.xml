@@ -30,7 +30,7 @@ The gauges work like the regular ones ([b]Setting[/b], [b]Minimum[/b], [b]Maximu
 put d0 1 10242 # green (2) from 40: 40 * 256 + 2
 put d0 0 pinf # removes the first split
 clr d0 # removes all splits[/code]
-Up to 9 splits, in whole numbers. The part before the first split has the gauge's [b]Color[/b]. The Stationpedia page of the gauge lists this too.
+Up to 9 splits, in whole numbers. The segment before the first split has the gauge's [b]Color[/b].
 
 Name a button or gauge with the Labeller to put text on it. End the name with * to hide the text.
 
